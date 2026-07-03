@@ -1,0 +1,30 @@
+# GoatPose 模型注册表
+# 命名规范: {Project}-{Arch}-{Task}-{Mod}-{Precision}
+# 所有模型必须在此登记后才能进行转换和评估
+
+models:
+  - name: GoatPose-v8s-kpt19-sym-fp32
+    type: pt
+    date: 2026-07-01
+    source: runs/baseline_v8s_batch40_final/weights/best.pt
+    training_data: 865+748
+    kpt_shape: [19, 3]
+    nc: 1
+    modification: DFL→1x1Conv (9路输出)
+    derived:
+      - GoatPose-v8s-kpt19-sym-fp32.onnx
+      - GoatPose-v8s-kpt19-sym-int8.rknn
+      - GoatPose-v8s-kpt19-sym-fp16.rknn
+    metrics:
+      mAP_fp32_pt: 0.589    # pycocotools, sigma=0.05
+      mAP_int8:    0.516    # RK3588
+      mAP_fp16:    null
+
+  - name: GoatPose-v8s-kpt19-orig-fp32
+    type: onnx
+    date: 2026-07-01
+    source: GoatPose-v8s-kpt19-sym-fp32.pt (官方ultralytics导出)
+    modification: 保留原始DFL模块 (论文对照)
+    derived:
+      - GoatPose-v8s-kpt19-orig-fp32.onnx
+    metrics: {}

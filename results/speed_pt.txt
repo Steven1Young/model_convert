@@ -1,0 +1,6 @@
+model: best.pt
+platform: PC (cuda)
+precision: FP32
+latency_ms: 8.21
+fps: 121.8
+warmup: 10, loops: 200

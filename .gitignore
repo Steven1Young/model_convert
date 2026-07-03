@@ -1,0 +1,17 @@
+# 模型文件（太大，路径在 registry.yaml 里记录）
+*.pt
+*.onnx
+*.rknn
+
+# Python
+__pycache__/
+*.pyc
+
+# 运行时产物
+data/pred.json
+data/gt.json
+weights/
+
+# IDE
+.idea/
+.vscode/

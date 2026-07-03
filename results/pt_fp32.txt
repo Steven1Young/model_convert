@@ -1,0 +1,17 @@
+﻿PT FP32 基准评估结果
+====================
+更新时间: 2026-07-03
+模型: E:\goatTraining\runs\baseline_v8s_batch40_final\weights\best.pt
+数据集: E:\goatTraining\yoloTrainSrc\865+748\valid (144 images, 964 instances)
+评估工具: pycocotools COCOeval (与 RK3588 compute_oks.py 完全一致)
+sigmas: uniform 0.05 (19 keypoints)
+
+mAP @ OKS=0.50:0.95 = 0.589
+mAP @ OKS=0.50      = 0.924
+mAP @ OKS=0.75      = 0.638
+AR  @ OKS=0.50:0.95 = 0.684
+
+对比表:
+  PT FP32:  mAP=0.589
+  INT8 RKNN: ??
+  FP16 RKNN: ??
